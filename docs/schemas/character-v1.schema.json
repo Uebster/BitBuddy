@@ -1,0 +1,868 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BitBuddy character manifest v1",
+  "description": "Draft closed v1 contract for character identity, egg, forms, declarative evolution paths, habitat temperature, and illness treatment data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "egg",
+    "forms",
+    "growth",
+    "health",
+    "habitat",
+    "diet"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "egg": {
+      "$ref": "#/$defs/egg"
+    },
+    "forms": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/form"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "egg"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "baby"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "child"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "adult"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "evolution_1"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "evolution_2"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "stage": {
+                "const": "evolution_3"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "minContains": 1
+        }
+      ]
+    },
+    "growth": {
+      "$ref": "#/$defs/growth"
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    },
+    "habitat": {
+      "$ref": "#/$defs/habitat"
+    },
+    "diet": {
+      "$ref": "#/$defs/diet"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "assetPath": {
+      "type": "string",
+      "pattern": "^assets/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\.[A-Za-z0-9]+$"
+    },
+    "egg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categoryId",
+        "formId",
+        "hatchFormId",
+        "baseIncubationHours"
+      ],
+      "properties": {
+        "categoryId": {
+          "$ref": "#/$defs/id"
+        },
+        "formId": {
+          "$ref": "#/$defs/id"
+        },
+        "hatchFormId": {
+          "$ref": "#/$defs/id"
+        },
+        "baseIncubationHours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "stage",
+        "displayName",
+        "artwork"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "stage": {
+          "enum": [
+            "egg",
+            "baby",
+            "child",
+            "adult",
+            "evolution_1",
+            "evolution_2",
+            "evolution_3"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimumAgeWeeks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 54
+        },
+        "artwork": {
+          "$ref": "#/$defs/assetPath"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "egg"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "minimumAgeWeeks"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "minimumAgeWeeks"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "baby"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "minimumAgeWeeks": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "op",
+        "value"
+      ],
+      "properties": {
+        "metric": {
+          "enum": [
+            "attributes.intelligence",
+            "attributes.agilityCoordination",
+            "attributes.strength",
+            "attributes.bonding",
+            "attributes.constitution",
+            "care.criticalHoursLast7Days"
+          ]
+        },
+        "op": {
+          "enum": [
+            "gte",
+            "lte"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "metric": {
+                "enum": [
+                  "attributes.intelligence",
+                  "attributes.agilityCoordination",
+                  "attributes.strength",
+                  "attributes.bonding",
+                  "attributes.constitution"
+                ]
+              }
+            },
+            "required": [
+              "metric"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric": {
+                "const": "care.criticalHoursLast7Days"
+              }
+            },
+            "required": [
+              "metric"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "maximum": 168
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all"
+      ],
+      "properties": {
+        "all": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "evolutionPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "isDefault",
+        "formIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "formIds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "selection": {
+          "$ref": "#/$defs/selection"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "isDefault": {
+              "const": true
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "priority"
+                ]
+              },
+              {
+                "required": [
+                  "selection"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "isDefault": {
+              "const": false
+            }
+          },
+          "required": [
+            "priority",
+            "selection"
+          ]
+        }
+      ]
+    },
+    "growth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sharedFormIds",
+        "evolutionPaths",
+        "blockWhileSeriousIllness",
+        "lockPathAfterFirstEvolution"
+      ],
+      "properties": {
+        "sharedFormIds": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "evolutionPaths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evolutionPath"
+          },
+          "contains": {
+            "properties": {
+              "isDefault": {
+                "const": true
+              }
+            },
+            "required": [
+              "isDefault"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "blockWhileSeriousIllness": {
+          "const": true
+        },
+        "lockPathAfterFirstEvolution": {
+          "const": true
+        }
+      }
+    },
+    "healthTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "needId"
+      ],
+      "properties": {
+        "needId": {
+          "enum": [
+            "hunger",
+            "hydration",
+            "sleep",
+            "hygiene",
+            "temperature",
+            "water_quality",
+            "oral_care",
+            "happiness",
+            "food_risk"
+          ]
+        },
+        "temperatureDirection": {
+          "enum": [
+            "cold",
+            "heat"
+          ]
+        },
+        "foodRiskThresholdPoints": {
+          "const": 100
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "needId": {
+                "const": "temperature"
+              }
+            },
+            "required": [
+              "needId"
+            ]
+          },
+          "then": {
+            "required": [
+              "temperatureDirection"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "temperatureDirection"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "needId": {
+                "const": "food_risk"
+              }
+            },
+            "required": [
+              "needId"
+            ]
+          },
+          "then": {
+            "required": [
+              "foodRiskThresholdPoints"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "foodRiskThresholdPoints"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "illnessStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayName"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "initial",
+            "advanced",
+            "critical"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symptoms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "illness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayName",
+        "trigger",
+        "criticalToleranceHours",
+        "stages",
+        "hoursToAdvanced",
+        "hoursToCritical",
+        "criticalHoursToDeath",
+        "recoveryHours",
+        "medicineId",
+        "requiredDoseCount"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "$ref": "#/$defs/healthTrigger"
+        },
+        "criticalToleranceHours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/illnessStage"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "initial"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/illnessStage"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "advanced"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/illnessStage"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "critical"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "items": false
+        },
+        "hoursToAdvanced": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hoursToCritical": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "criticalHoursToDeath": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recoveryHours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "medicineId": {
+          "$ref": "#/$defs/id"
+        },
+        "requiredDoseCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trigger": {
+                "properties": {
+                  "needId": {
+                    "const": "food_risk"
+                  }
+                },
+                "required": [
+                  "needId"
+                ]
+              }
+            },
+            "required": [
+              "trigger"
+            ]
+          },
+          "then": {
+            "properties": {
+              "criticalToleranceHours": {
+                "const": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "criticalToleranceHours": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "medicine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayName",
+        "treatsIllnessId",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatsIllnessId": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "illnesses",
+        "medicines",
+        "foodRiskResetOnRecovery"
+      ],
+      "properties": {
+        "illnesses": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/illness"
+          }
+        },
+        "medicines": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/medicine"
+          }
+        },
+        "foodRiskResetOnRecovery": {
+          "const": true
+        }
+      }
+    },
+    "habitat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "temperature"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "criticalMinC",
+            "comfortMinC",
+            "comfortMaxC",
+            "criticalMaxC"
+          ],
+          "properties": {
+            "criticalMinC": {
+              "type": "number"
+            },
+            "comfortMinC": {
+              "type": "number"
+            },
+            "comfortMaxC": {
+              "type": "number"
+            },
+            "criticalMaxC": {
+              "type": "number"
+            }
+          }
+        },
+        "foodPreference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "foodId",
+            "preference",
+            "healthRiskPointsPerServing"
+          ],
+          "properties": {
+            "foodId": {
+              "$ref": "#/$defs/id"
+            },
+            "preference": {
+              "enum": [
+                "favorite",
+                "preferred",
+                "neutral",
+                "disliked",
+                "low_acceptance"
+              ]
+            },
+            "healthRiskPointsPerServing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "diet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "defaultPreference",
+            "foodPreferences"
+          ],
+          "properties": {
+            "defaultPreference": {
+              "enum": [
+                "favorite",
+                "preferred",
+                "neutral",
+                "disliked",
+                "low_acceptance"
+              ]
+            },
+            "foodPreferences": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/foodPreference"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

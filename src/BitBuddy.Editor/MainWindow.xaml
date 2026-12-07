@@ -1,0 +1,401 @@
+<Window x:Class="BitBuddy.Editor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:BitBuddy.Editor.Controls"
+        Title="BitBuddy Character Lab"
+        Width="1500"
+        Height="1020"
+        MinWidth="1280"
+        MinHeight="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#11151C"
+        Foreground="#F1F4F8"
+        FontFamily="Segoe UI"
+        PreviewKeyDown="OnWindowPreviewKeyDown">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F1F4F8" />
+            <Setter Property="Background" Value="#293342" />
+            <Setter Property="BorderBrush" Value="#465365" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="#F1F4F8" />
+            <Setter Property="Background" Value="#1B222D" />
+            <Setter Property="BorderBrush" Value="#465365" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#DDE4ED" />
+            <Setter Property="Background" Value="#1A202A" />
+            <Setter Property="Padding" Value="10,9" />
+            <Setter Property="Margin" Value="0,2" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="38" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#1B222D"
+                BorderBrush="#303B4A"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="16,8">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="BITBUDDY  /  CHARACTER LAB"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="#F2C879" />
+                    <TextBlock Text="Editor de conteúdo · canvas 66 × 80"
+                               FontSize="11"
+                               Foreground="#AAB6C5" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="NOME DO BLOCO"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="#AAB6C5" />
+                    <TextBox x:Name="ContentNameBox"
+                             Width="210"
+                             Text="Novo personagem"
+                             TextChanged="OnContentNameChanged"
+                             ToolTip="Nome deste bloco de conteúdo" />
+                    <Button Content="Salvar base"
+                            Margin="8,3,3,3"
+                            Click="OnSaveLibraryClick" />
+                    <Button Content="Importar base"
+                            Click="OnImportLibraryClick" />
+                    <Button Content="Validar personagem"
+                            ToolTip="Validar um pacote ZIP final sem importá-lo como biblioteca .bbpack"
+                            Click="OnValidateCharacterPackageClick" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,14,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="235" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="290" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="#1B222D"
+                    BorderBrush="#303B4A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="150" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="BLOCOS DA BASE"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="#F2C879" />
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                Margin="0,8,0,4">
+                        <ComboBox x:Name="NewBlockTypeBox"
+                                  Width="112"
+                                  SelectedIndex="0"
+                                  ToolTip="Tipo do novo bloco">
+                            <ComboBoxItem Content="Personagem" Tag="character" />
+                            <ComboBoxItem Content="Ovo" Tag="egg" />
+                            <ComboBoxItem Content="Comida" Tag="food" />
+                            <ComboBoxItem Content="Item" Tag="item" />
+                            <ComboBoxItem Content="Habitat" Tag="habitat" />
+                            <ComboBoxItem Content="Outro" Tag="other" />
+                        </ComboBox>
+                        <Button Content="Novo"
+                                Margin="5,0,0,0"
+                                Padding="8,5"
+                                Click="OnNewBlockClick" />
+                    </StackPanel>
+                    <ListBox x:Name="BlocksList"
+                             Grid.Row="2"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             SelectionChanged="OnBlockSelectionChanged" />
+                    <TextBlock x:Name="ArtworkSectionTitle"
+                               Grid.Row="3"
+                               Text="ESTÁGIOS DO PERSONAGEM"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="#F2C879"
+                               Margin="0,10,0,5" />
+                    <ListBox x:Name="StagesList"
+                             Grid.Row="4"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             SelectionChanged="OnStageSelectionChanged" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="14,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="32" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="PRÉ-VISUALIZAÇÃO DO WIDGET"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="#F2C879"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="StageProgressText"
+                               Grid.Column="2"
+                               Text="Etapas com arte: 0/7"
+                               Margin="12,0,0,0"
+                               Foreground="#AAB6C5"
+                               VerticalAlignment="Center" />
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Background="#202834"
+                        BorderBrush="#596779"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="18">
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="640" />
+                            <RowDefinition Height="44" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="LeftRibbonColumn" Width="48" />
+                            <ColumnDefinition Width="528" />
+                            <ColumnDefinition x:Name="RightRibbonColumn" Width="48" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Row="0"
+                                Grid.ColumnSpan="3"
+                                Background="#394655"
+                                BorderBrush="#68798D"
+                                BorderThickness="1,1,1,0"
+                                CornerRadius="8,8,0,0">
+                            <DockPanel Margin="12,0">
+                                <TextBlock Text="BITBUDDY"
+                                           FontSize="11"
+                                           FontWeight="Bold"
+                                           Foreground="#F2C879"
+                                           VerticalAlignment="Center" />
+                                <TextBlock                                 Text="{Binding Text, ElementName=ContentNameBox}"
+                                           HorizontalAlignment="Right"
+                                           Foreground="#E4EAF1"
+                                           VerticalAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+
+                        <Border x:Name="LeftRibbon"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Background="#303B49"
+                                BorderBrush="#68798D"
+                                BorderThickness="1,0,0,0">
+                            <TextBlock Text="N&#xA;E&#xA;C&#xA;E&#xA;S&#xA;S&#xA;I&#xA;D&#xA;A&#xA;D&#xA;E&#xA;S"
+                                       FontSize="8"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#C3CEDB" />
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Grid.Column="1"
+                                Background="#0B0D12"
+                                BorderBrush="#68798D"
+                                BorderThickness="1,0">
+                            <controls:PixelCanvasControl x:Name="PixelCanvas"
+                                                         Width="528"
+                                                         Height="640"
+                                                         HorizontalAlignment="Center"
+                                                         VerticalAlignment="Center" />
+                        </Border>
+
+                        <Border x:Name="RightRibbon"
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Background="#303B49"
+                                BorderBrush="#68798D"
+                                BorderThickness="0,0,1,0">
+                            <TextBlock Text="A&#xA;Ç&#xA;Õ&#xA;E&#xA;S"
+                                       FontSize="8"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#C3CEDB" />
+                        </Border>
+
+                        <Border Grid.Row="2"
+                                Grid.ColumnSpan="3"
+                                Background="#394655"
+                                BorderBrush="#68798D"
+                                BorderThickness="1,0,1,1"
+                                CornerRadius="0,0,8,8">
+                            <TextBlock Text="FELICIDADE     ·     TEMPERATURA     ·     HUMOR"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#D8E0E9" />
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Column="2"
+                    Background="#1B222D"
+                    BorderBrush="#303B4A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="FERRAMENTAS"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="#F2C879"
+                                   Margin="0,0,0,8" />
+                        <WrapPanel>
+                            <Button x:Name="DrawToolButton" Content="Lápis" Click="OnDrawClick" />
+                            <Button x:Name="EraserToolButton" Content="Borracha" Click="OnEraseClick" />
+                            <Button x:Name="FillToolButton" Content="Balde" Click="OnFillClick" />
+                            <Button x:Name="UndoButton" Content="Desfazer" Click="OnUndoClick" />
+                            <Button x:Name="RedoButton" Content="Refazer" Click="OnRedoClick" />
+                        </WrapPanel>
+                        <Button x:Name="ClearArtworkButton"
+                                Content="Limpar estágio atual"
+                                HorizontalContentAlignment="Center"
+                                Click="OnClearClick" />
+
+                        <TextBlock Text="QUADROS DA ANIMAÇÃO"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="#F2C879"
+                                   Margin="0,18,0,8" />
+                        <StackPanel x:Name="AnimationFrameControls">
+                            <DockPanel LastChildFill="True">
+                                <Button x:Name="PreviousFrameButton"
+                                        Content="Anterior"
+                                        Padding="6,5"
+                                        Click="OnPreviousFrameClick" />
+                                <Button x:Name="NextFrameButton"
+                                        Content="Próximo"
+                                        Padding="6,5"
+                                        DockPanel.Dock="Right"
+                                        Click="OnNextFrameClick" />
+                                <TextBlock x:Name="FramePositionText"
+                                           Text="Quadro 1 de 1"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#DDE4ED" />
+                            </DockPanel>
+                            <WrapPanel>
+                                <Button x:Name="DuplicateFrameButton"
+                                        Content="Duplicar quadro"
+                                        Click="OnDuplicateFrameClick" />
+                                <Button x:Name="RemoveFrameButton"
+                                        Content="Remover"
+                                        Click="OnRemoveFrameClick" />
+                                <CheckBox x:Name="AnimationPreviewToggle"
+                                          Content="Prévia"
+                                          Foreground="#DDE4ED"
+                                          VerticalAlignment="Center"
+                                          Margin="8,4"
+                                          Checked="OnAnimationPreviewChanged"
+                                          Unchecked="OnAnimationPreviewChanged" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <TextBlock Text="PALETA"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="#F2C879"
+                                   Margin="0,18,0,8" />
+                        <WrapPanel x:Name="PalettePanel" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Border x:Name="SelectedColorPreview"
+                                    Width="28"
+                                    Height="28"
+                                    BorderBrush="#AAB6C5"
+                                    BorderThickness="1"
+                                    Margin="0,0,8,0" />
+                            <TextBox x:Name="HexColorBox"
+                                     Width="100"
+                                     Text="#FF52B788"
+                                     ToolTip="Cor hexadecimal, por exemplo #FF52B788" />
+                            <Button Content="Adicionar"
+                                    Margin="6,0,0,0"
+                                    Click="OnAddColorClick" />
+                        </StackPanel>
+
+                        <TextBlock Text="COMPOSIÇÃO"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="#F2C879"
+                                   Margin="0,20,0,8" />
+                        <CheckBox x:Name="SideRibbonsToggle"
+                                  Content="Pré-visualizar ribbons laterais"
+                                  Foreground="#DDE4ED"
+                                  Checked="OnSideRibbonsChanged"
+                                  Unchecked="OnSideRibbonsChanged" />
+
+                        <Border Background="#252E3A"
+                                CornerRadius="6"
+                                Padding="10"
+                                Margin="0,18,0,0">
+                            <TextBlock x:Name="EditorStatusText"
+                                       Text="Desenho em memória. Salvamento e exportação serão adicionados depois."
+                                       FontSize="11"
+                                       Foreground="#AAB6C5"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="#1B222D"
+                CornerRadius="6"
+                Padding="10,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PixelCountText"
+                           Text="66 × 80 px · 0 pixels desenhados"
+                           Foreground="#AAB6C5"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="Protótipo de editor · sem exportação ainda"
+                           Foreground="#AAB6C5"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

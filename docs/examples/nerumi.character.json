@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "id": "nerumi",
+  "name": "Nerumi",
+  "egg": {
+    "categoryId": "aquatic",
+    "formId": "neruveu",
+    "hatchFormId": "nerulume",
+    "baseIncubationHours": 24
+  },
+  "forms": [
+    {
+      "id": "neruveu",
+      "stage": "egg",
+      "displayName": "Neruvéu",
+      "artwork": "assets/forms/neruveu.png"
+    },
+    {
+      "id": "nerulume",
+      "stage": "baby",
+      "displayName": "Nerulume",
+      "minimumAgeWeeks": 0,
+      "artwork": "assets/forms/nerulume.png"
+    },
+    {
+      "id": "nerulira",
+      "stage": "child",
+      "displayName": "Nerulira",
+      "minimumAgeWeeks": 1,
+      "artwork": "assets/forms/nerulira.png"
+    },
+    {
+      "id": "nerumara",
+      "stage": "adult",
+      "displayName": "Nerumara",
+      "minimumAgeWeeks": 3,
+      "artwork": "assets/forms/nerumara.png"
+    },
+    {
+      "id": "nerudara",
+      "stage": "evolution_1",
+      "displayName": "Nerudara",
+      "minimumAgeWeeks": 5,
+      "artwork": "assets/forms/nerudara.png"
+    },
+    {
+      "id": "neruvora",
+      "stage": "evolution_2",
+      "displayName": "Neruvora",
+      "minimumAgeWeeks": 8,
+      "artwork": "assets/forms/neruvora.png"
+    },
+    {
+      "id": "neruthal",
+      "stage": "evolution_3",
+      "displayName": "Neruthal",
+      "minimumAgeWeeks": 12,
+      "artwork": "assets/forms/neruthal.png"
+    },
+    {
+      "id": "neruvin",
+      "stage": "evolution_1",
+      "displayName": "Neruvin",
+      "minimumAgeWeeks": 5,
+      "artwork": "assets/forms/neruvin.png"
+    },
+    {
+      "id": "nerucelis",
+      "stage": "evolution_2",
+      "displayName": "Nerucelis",
+      "minimumAgeWeeks": 8,
+      "artwork": "assets/forms/nerucelis.png"
+    },
+    {
+      "id": "neruvyr",
+      "stage": "evolution_3",
+      "displayName": "Neruvyr",
+      "minimumAgeWeeks": 12,
+      "artwork": "assets/forms/neruvyr.png"
+    }
+  ],
+  "growth": {
+    "sharedFormIds": [
+      "nerulume",
+      "nerulira",
+      "nerumara"
+    ],
+    "evolutionPaths": [
+      {
+        "id": "guardian",
+        "isDefault": true,
+        "formIds": [
+          "nerudara",
+          "neruvora",
+          "neruthal"
+        ]
+      },
+      {
+        "id": "strategic",
+        "isDefault": false,
+        "priority": 10,
+        "formIds": [
+          "neruvin",
+          "nerucelis",
+          "neruvyr"
+        ],
+        "selection": {
+          "all": [
+            {
+              "metric": "attributes.intelligence",
+              "op": "gte",
+              "value": 95
+            },
+            {
+              "metric": "attributes.agilityCoordination",
+              "op": "gte",
+              "value": 95
+            },
+            {
+              "metric": "attributes.strength",
+              "op": "lte",
+              "value": 20
+            },
+            {
+              "metric": "attributes.bonding",
+              "op": "lte",
+              "value": 20
+            },
+            {
+              "metric": "attributes.constitution",
+              "op": "lte",
+              "value": 20
+            },
+            {
+              "metric": "care.criticalHoursLast7Days",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        }
+      }
+    ],
+    "blockWhileSeriousIllness": true,
+    "lockPathAfterFirstEvolution": true
+  },
+  "health": {
+    "illnesses": [
+      {
+        "id": "food-weakness",
+        "displayName": "Fraqueza por alimentação insuficiente",
+        "trigger": {
+          "needId": "hunger"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Pouca energia",
+            "symptoms": ["Fica mais quieto"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Fraqueza",
+            "symptoms": ["Movimentos mais lentos"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Anemia leve",
+            "symptoms": ["Palidez e pouca disposição"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "food-restorative",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "dehydration",
+        "displayName": "Desidratação",
+        "trigger": {
+          "needId": "hydration"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Sede intensa",
+            "symptoms": ["Procura água com frequência"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Desidratação",
+            "symptoms": ["Fica menos ativo"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Desidratação avançada",
+            "symptoms": ["Fraqueza acentuada"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "hydration-drops",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "sleep-fatigue",
+        "displayName": "Cansaço acumulado",
+        "trigger": {
+          "needId": "sleep"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Sonolência",
+            "symptoms": ["Boceja com frequência"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Cansaço acumulado",
+            "symptoms": ["Responde mais devagar"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Exaustão",
+            "symptoms": ["Dificuldade para se manter ativo"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "rest-tonic",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "skin-irritation",
+        "displayName": "Irritação de pele",
+        "trigger": {
+          "needId": "hygiene"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Pele sensível",
+            "symptoms": ["Coça uma nadadeira"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Irritação de pele",
+            "symptoms": ["Coceira recorrente"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Irritação intensa",
+            "symptoms": ["Evita tocar em algumas partes"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "skin-balm",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "cold-exposure",
+        "displayName": "Resfriado e frio excessivo",
+        "trigger": {
+          "needId": "temperature",
+          "temperatureDirection": "cold"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Resfriado leve",
+            "symptoms": ["Espirra e recolhe as nadadeiras"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Frio persistente",
+            "symptoms": ["Treme por mais tempo"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Hipotermia",
+            "symptoms": ["Movimentos muito lentos"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "warming-tonic",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "heat-exposure",
+        "displayName": "Mal-estar por calor",
+        "trigger": {
+          "needId": "temperature",
+          "temperatureDirection": "heat"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Desconforto pelo calor",
+            "symptoms": ["Nada inquieto perto da superfície"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Exaustão pelo calor",
+            "symptoms": ["Respira mais rápido"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Hipertermia",
+            "symptoms": ["Fica muito abatido"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "cooling-drops",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "aquatic-discomfort",
+        "displayName": "Indisposição aquática",
+        "trigger": {
+          "needId": "water_quality"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Desconforto aquático",
+            "symptoms": ["Evita algumas partes do habitat"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Irritação aquática",
+            "symptoms": ["Esfrega as nadadeiras"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Mal-estar aquático",
+            "symptoms": ["Fica pouco ativo na água"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "aquatic-soother",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "dental-discomfort",
+        "displayName": "Incômodo dentário",
+        "trigger": {
+          "needId": "oral_care"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Sensibilidade",
+            "symptoms": ["Prefere alimentos macios"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Incômodo dentário",
+            "symptoms": ["Interrompe algumas refeições"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Dor bucal intensa",
+            "symptoms": ["Evita mastigar"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "oral-soother",
+        "requiredDoseCount": 1
+      },
+      {
+        "id": "emotional-distress",
+        "displayName": "Inquietação e desânimo persistente",
+        "trigger": {
+          "needId": "happiness"
+        },
+        "criticalToleranceHours": 12,
+        "stages": [
+          {
+            "id": "initial",
+            "displayName": "Inquietação",
+            "symptoms": ["Demonstra menos interesse em brincar"]
+          },
+          {
+            "id": "advanced",
+            "displayName": "Ansiedade leve",
+            "symptoms": ["Fica agitado quando está sozinho"]
+          },
+          {
+            "id": "critical",
+            "displayName": "Desânimo persistente",
+            "symptoms": ["Evita interações habituais"]
+          }
+        ],
+        "hoursToAdvanced": 24,
+        "hoursToCritical": 24,
+        "criticalHoursToDeath": 48,
+        "recoveryHours": 24,
+        "medicineId": "calming-drops",
+        "requiredDoseCount": 1
+      }
+    ],
+    "medicines": [
+      {
+        "id": "food-restorative",
+        "displayName": "Reforço nutritivo",
+        "treatsIllnessId": "food-weakness",
+        "description": "Uma mistura suave para recuperar a disposição."
+      },
+      {
+        "id": "hydration-drops",
+        "displayName": "Gotas hidratantes",
+        "treatsIllnessId": "dehydration",
+        "description": "Ajuda a repor líquidos após a hidratação normal ser restabelecida."
+      },
+      {
+        "id": "rest-tonic",
+        "displayName": "Tônico de repouso",
+        "treatsIllnessId": "sleep-fatigue",
+        "description": "Acompanha uma rotina de descanso adequada."
+      },
+      {
+        "id": "skin-balm",
+        "displayName": "Bálsamo suave",
+        "treatsIllnessId": "skin-irritation",
+        "description": "Um cuidado delicado para a pele sensível."
+      },
+      {
+        "id": "warming-tonic",
+        "displayName": "Tônico aquecedor",
+        "treatsIllnessId": "cold-exposure",
+        "description": "Ajuda o corpo a se recuperar depois de voltar à temperatura segura."
+      },
+      {
+        "id": "cooling-drops",
+        "displayName": "Gotas refrescantes",
+        "treatsIllnessId": "heat-exposure",
+        "description": "Ajuda o corpo a se recuperar depois de voltar à temperatura segura."
+      },
+      {
+        "id": "aquatic-soother",
+        "displayName": "Essência aquática",
+        "treatsIllnessId": "aquatic-discomfort",
+        "description": "Uma essência suave para acompanhar a recuperação em água limpa."
+      },
+      {
+        "id": "oral-soother",
+        "displayName": "Bálsamo bucal",
+        "treatsIllnessId": "dental-discomfort",
+        "description": "Ajuda a aliviar a sensibilidade depois da higiene bucal."
+      },
+      {
+        "id": "calming-drops",
+        "displayName": "Gotas calmantes",
+        "treatsIllnessId": "emotional-distress",
+        "description": "Acompanha interações tranquilas e uma rotina acolhedora."
+      }
+    ]
+  },
+  "habitat": {
+    "id": "aquatic-universal",
+    "temperature": {
+      "criticalMinC": 15,
+      "comfortMinC": 22,
+      "comfortMaxC": 28,
+      "criticalMaxC": 35
+    }
+  }
+}
